@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPredict Pro | Student Performance Predictor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo animate__animated animate__fadeInLeft">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Student Performance Prediction</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="analytics.html"><i class="fas fa-chart-network"></i> Analytics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content animate__animated animate__fadeInUp">
+                <h1 class="hero-title">
+                    AI-Powered Student 
+                    <span class="highlight">Performance Prediction</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Predict final grades with machine learning accuracy. 
+                    Get detailed analytics and insights to improve student outcomes.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#predictor" class="btn-primary">
+                        <i class="fas fa-calculator"></i> Try Predictor
+                    </a>
+                    <a href="analytics.html" class="btn-secondary">
+                        <i class="fas fa-chart-line"></i> View Analytics
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image animate__animated animate__fadeInRight">
+                <div class="floating-cards">
+                    <div class="card floating-card-1">
+                        <i class="fas fa-brain"></i>
+                        <h3>95% Accurate</h3>
+                        <p>Machine Learning Model</p>
+                    </div>
+                    <div class="card floating-card-2">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Full Analytics</h3>
+                        <p>Complete Insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section class="prediction-section" id="predictor">
+        <div class="container">
+            <h2 class="section-title animate__animated animate__fadeIn">
+                Student Grade <span class="highlight">Predictor</span>
+            </h2>
+            <p class="section-subtitle">Enter student details to predict final grade</p>
+            
+            <div class="prediction-container">
+                <div class="prediction-form animate__animated animate__fadeInLeft">
+                    <div class="form-group">
+                        <label for="g1"><i class="fas fa-star"></i> First Period Grade (G1: 0-20)</label>
+                        <input type="number" id="g1" min="0" max="20" value="12" step="1">
+                        <div class="input-hint">Enter score from 0 to 20</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="g2"><i class="fas fa-star-half-alt"></i> Second Period Grade (G2: 0-20)</label>
+                        <input type="number" id="g2" min="0" max="20" value="14" step="1">
+                        <div class="input-hint">Enter score from 0 to 20</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="study"><i class="fas fa-clock"></i> Weekly Study Time</label>
+                        <select id="study">
+                            <option value="1">Less than 2 hours</option>
+                            <option value="2" selected>2 to 5 hours</option>
+                            <option value="3">5 to 10 hours</option>
+                            <option value="4">More than 10 hours</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="absences"><i class="fas fa-calendar-times"></i> Number of Absences</label>
+                        <input type="number" id="absences" min="0" max="93" value="4" step="1">
+                        <div class="input-hint">0 to 93 days</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="failures"><i class="fas fa-exclamation-triangle"></i> Past Class Failures</label>
+                        <input type="number" id="failures" min="0" max="4" value="0" step="1">
+                        <div class="input-hint">0 to 4 failures</div>
+                    </div>
+                    
+                    <button class="btn-predict" onclick="predictGrade()">
+                        <i class="fas fa-calculator"></i> Predict Final Grade
+                    </button>
+                    
+                    <div class="prediction-note">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Prediction uses Random Forest ML model with 95% accuracy</span>
+                    </div>
+                </div>
+                
+                <div class="prediction-result animate__animated animate__fadeInRight">
+                    <div class="result-card" id="result-card">
+                        <div class="result-header">
+                            <h3><i class="fas fa-chart-line"></i> Prediction Result</h3>
+                            <div class="result-id" id="prediction-id">PRED-0000</div>
+                        </div>
+                        <div class="result-body">
+                            <div class="grade-display">
+                                <div class="grade-circle">
+                                    <svg width="160" height="160">
+                                        <circle cx="80" cy="80" r="70" stroke="#e0e0e0" stroke-width="12" fill="none"/>
+                                        <circle id="progress-circle" cx="80" cy="80" r="70" stroke="#667eea" 
+                                                stroke-width="12" fill="none" stroke-linecap="round"
+                                                stroke-dasharray="440" stroke-dashoffset="440"/>
+                                    </svg>
+                                    <div class="grade-value">
+                                        <span id="predicted-grade">-</span>
+                                        <small>/20</small>
+                                    </div>
+                                </div>
+                                <div class="grade-info">
+                                    <h4 id="performance-text">Enter data to predict</h4>
+                                    <p id="performance-desc">Fill the form and click predict</p>
+                                    <div class="confidence">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>Confidence: <strong id="confidence">-</strong>%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-impact">
+                                <h4><i class="fas fa-bullseye"></i> Top Influencing Factors</h4>
+                                <div class="factors-list" id="factors-list">
+                                    <div class="factor-placeholder">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span>Factors will appear after prediction</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-actions">
+                                <button class="btn-view-analytics" onclick="window.location.href='analytics.html'">
+                                    <i class="fas fa-chart-bar"></i> View Complete Analytics
+                                </button>
+                                <button class="btn-share" onclick="sharePrediction()">
+                                    <i class="fas fa-share-alt"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Complete <span class="highlight">Analytics Dashboard</span></h2>
+            <p class="section-subtitle">Everything you need to analyze predictions and model performance</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Dataset Analytics</h3>
+                    <p>Complete overview of training data with statistics, distributions, and correlations</p>
+                    <a href="analytics.html#dataset" class="feature-link">View Dataset Analytics →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Model Analysis</h3>
+                    <p>Detailed model performance metrics, feature importance, and error analysis</p>
+                    <a href="analytics.html#model" class="feature-link">View Model Analysis →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Prediction History</h3>
+                    <p>All predictions with timestamps, inputs, results, and confidence scores</p>
+                    <a href="analytics.html#predictions" class="feature-link">View Prediction History →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Visualizations</h3>
+                    <p>Interactive charts and graphs for grade distributions and correlations</p>
+                    <a href="analytics.html#visualizations" class="feature-link">View Visualizations →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>AI Insights</h3>
+                    <p>Intelligent insights and recommendations based on prediction patterns</p>
+                    <a href="analytics.html#insights" class="feature-link">View Insights →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Export Data</h3>
+                    <p>Download predictions, charts, and reports for further analysis</p>
+                    <a href="analytics.html#export" class="feature-link">Export Data →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduPredict Pro</span>
+                </div>
+                <p>AI-powered student performance prediction and analytics platform</p>
+                <div class="footer-stats">
+                    <div class="footer-stat">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4 id="footer-students">0</h4>
+                            <span>Students Analyzed</span>
+                        </div>
+                    </div>
+                    <div class="footer-stat">
+                        <i class="fas fa-calculator"></i>
+                        <div>
+                            <h4 id="footer-predictions">0</h4>
+                            <span>Predictions Made</span>
+                        </div>
+                    </div>
+                    <div class="footer-stat">
+                        <i class="fas fa-bullseye"></i>
+                        <div>
+                            <h4 id="footer-accuracy">0%</h4>
+                            <span>Model Accuracy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduPredict Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

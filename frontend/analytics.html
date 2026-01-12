@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Analytics | EduPredict Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Student Performance Prediction</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="analytics.html" class="active"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+            </ul>
+            <div class="analytics-time">
+                <i class="fas fa-sync-alt" onclick="refreshAllAnalytics()" style="cursor: pointer;"></i>
+                <span id="current-time">Loading...</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Analytics Dashboard -->
+    <div class="analytics-dashboard">
+        <!-- Header -->
+        <div class="analytics-header">
+            <h1><i class="fas fa-chart-pie"></i> Complete Analytics Dashboard</h1>
+            <p>Real-time analysis of predictions, model performance, and insights</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-total-students">0</h3>
+                    <p>Students in Dataset</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50, #2E7D32);">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-model-accuracy">0%</h3>
+                    <p>Model Accuracy</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-total-predictions">0</h3>
+                    <p>Total Predictions</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-avg-confidence">0%</h3>
+                    <p>Avg Confidence</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Analytics Grid -->
+        <div class="analytics-grid">
+            <!-- Left Column -->
+            <div class="analytics-column">
+                <!-- Dataset Overview -->
+                <div class="analytics-section" id="dataset">
+                    <div class="section-header">
+                        <h2><i class="fas fa-database"></i> Dataset Overview</h2>
+                        <button class="btn-refresh" onclick="loadDatasetAnalytics()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dataset-info">
+                        <div class="info-card">
+                            <h4><i class="fas fa-info-circle"></i> Dataset Information</h4>
+                            <div class="info-content" id="dataset-info-content">
+                                Loading dataset information...
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h4><i class="fas fa-chart-bar"></i> Grade Statistics</h4>
+                            <div class="stats-grid" id="grade-stats-grid">
+                                Loading grade statistics...
+                            </div>
+                        </div>
+                        
+                        <div class="info-card full-width">
+                            <h4><i class="fas fa-project-diagram"></i> Correlation Matrix</h4>
+                            <div class="correlation-chart">
+                                <canvas id="correlationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Analysis -->
+                <div class="analytics-section" id="model">
+                    <div class="section-header">
+                        <h2><i class="fas fa-brain"></i> Model Analysis</h2>
+                        <button class="btn-refresh" onclick="loadModelAnalytics()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="model-analysis">
+                        <div class="performance-metrics">
+                            <h4><i class="fas fa-tachometer-alt"></i> Performance Metrics</h4>
+                            <div class="metrics-grid" id="performance-metrics-grid">
+                                Loading performance metrics...
+                            </div>
+                        </div>
+                        
+                        <div class="feature-importance">
+                            <h4><i class="fas fa-star"></i> Feature Importance</h4>
+                            <div class="importance-chart">
+                                <canvas id="featureImportanceChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="error-analysis">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Error Analysis</h4>
+                            <div class="error-stats" id="error-stats">
+                                Loading error analysis...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="analytics-column">
+                <!-- Prediction History -->
+                <div class="analytics-section" id="predictions">
+                    <div class="section-header">
+                        <h2><i class="fas fa-history"></i> Prediction History</h2>
+                        <div class="section-controls">
+                            <input type="text" id="search-predictions" placeholder="Search predictions...">
+                            <button class="btn-refresh" onclick="loadPredictionsAnalytics()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="predictions-container">
+                        <div class="predictions-table-container">
+                            <table class="predictions-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Time</th>
+                                        <th>G1</th>
+                                        <th>G2</th>
+                                        <th>Predicted</th>
+                                        <th>Confidence</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="predictions-table-body">
+                                    <tr>
+                                        <td colspan="8" class="loading-cell">
+                                            <i class="fas fa-spinner fa-spin"></i> Loading predictions...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="predictions-summary">
+                            <div class="summary-item">
+                                <i class="fas fa-chart-line"></i>
+                                <div>
+                                    <h4 id="summary-avg-grade">-</h4>
+                                    <span>Avg Predicted Grade</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-percentage"></i>
+                                <div>
+                                    <h4 id="summary-success-rate">-</h4>
+                                    <span>Success Rate</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4 id="summary-recent">-</h4>
+                                    <span>Last 24 Hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights & Visualizations -->
+                <div class="analytics-section" id="insights">
+                    <div class="section-header">
+                        <h2><i class="fas fa-lightbulb"></i> AI Insights</h2>
+                        <button class="btn-refresh" onclick="loadInsights()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="insights-container">
+                        <div class="insights-list" id="insights-list">
+                            <div class="insight-item">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>Loading insights...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h4><i class="fas fa-graduation-cap"></i> Recommendations</h4>
+                            <div class="recommendations-list" id="recommendations-list">
+                                Loading recommendations...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualizations -->
+                <div class="analytics-section" id="visualizations">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> Visualizations</h2>
+                        <div class="viz-controls">
+                            <select id="chart-selector" onchange="loadVisualization(this.value)">
+                                <option value="grade_distribution">Grade Distribution</option>
+                                <option value="feature_importance">Feature Importance</option>
+                                <option value="correlation_matrix">Correlation Matrix</option>
+                                <option value="prediction_history">Prediction History</option>
+                            </select>
+                            <button class="btn-download" onclick="downloadCurrentChart()">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="visualization-container">
+                        <div class="chart-display" id="chart-display">
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Select a chart type to view visualization</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Updates -->
+        <div class="live-updates">
+            <div class="updates-header">
+                <h4><i class="fas fa-broadcast-tower"></i> Live Updates</h4>
+                <span class="update-count" id="update-count">0</span>
+            </div>
+            <div class="updates-list" id="updates-list">
+                <div class="update-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Analytics dashboard loaded successfully</span>
+                    <span class="update-time">Just now</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/analytics.js"></script>
+</body>
+</html>

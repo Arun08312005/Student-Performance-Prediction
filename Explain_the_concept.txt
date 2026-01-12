@@ -1,0 +1,84 @@
+✅ INPUTS REQUIRED IN THE FORM
+
+Your model expects 3 numerical inputs:
+
+Input Name	Meaning	Type
+studytime	Weekly study time	Number
+failures	Number of past class failures	Number
+absences	Total number of absences	Number
+
+These columns come directly from your por2.csv dataset.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+🧾 WHAT TO ENTER (EXAMPLES)
+🔹 Study Time (studytime)
+
+Represents how many hours the student studies per week.
+
+Typical dataset values:
+
+1 → very low
+
+2 → low
+
+3 → medium
+
+4 → high
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+📌 Example input:
+
+studytime = 3
+
+🔹 Failures (failures)
+
+Number of past class failures.
+
+
+Typical values:
+
+
+0 → no failures
+
+1 → one failure
+
+2 → two failures
+
+3 → three failures
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+📌 Example input:
+
+failures = 0
+
+🔹 Absences (absences)
+
+Total number of classes missed.
+
+Typical values:
+
+0 to 10 → good attendance
+
+10 to 30 → average
+
+30+ → poor attendance
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+📌 Example input:
+
+absences = 5
+
+🧪 COMPLETE SAMPLE INPUT (TRY THIS)
+Study Time: 3
+Failures: 0
+Absences: 5
+
+👉 OUTPUT (example)
+Predicted Final Score: 14.8
+
+
+(Score range is usually 0–20)
